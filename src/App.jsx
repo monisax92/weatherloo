@@ -145,7 +145,7 @@ function App() {
               onToggle={setIsLight}
             />
           </div>
-					{/* Favorites panel */}
+          {/* Favorites panel */}
           <CityList
             title='Favorite cities'
             emptyText='No favorites yet'
@@ -154,7 +154,7 @@ function App() {
             onRemove={handleRemoveFavorite}
           />
           <hr className='w-full my-4 border-gray-400 dark:border-blue-300' />
-					{/* Recents panel */}
+          {/* Recents panel */}
           <CityList
             title='Recent searches'
             emptyText='No recently searched cities yet'

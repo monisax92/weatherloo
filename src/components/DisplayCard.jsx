@@ -1,6 +1,11 @@
-export default function DisplayCard({ children, imgUrl = '', isNight = false }) {
+export default function DisplayCard({
+  children,
+  imgUrl = '',
+  isNight = false,
+}) {
   const hasImage = Boolean(imgUrl);
-  const nightOverlay = 'linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55))';
+  const nightOverlay =
+    'linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55))';
 
   return (
     <div
@@ -12,7 +17,9 @@ export default function DisplayCard({ children, imgUrl = '', isNight = false }) 
       style={
         hasImage
           ? {
-              backgroundImage: isNight ? `${nightOverlay}, url(${imgUrl})` : `url(${imgUrl})`,
+              backgroundImage: isNight
+                ? `${nightOverlay}, url(${imgUrl})`
+                : `url(${imgUrl})`,
               backgroundSize: 'cover',
               backgroundPosition: 'center',
             }
