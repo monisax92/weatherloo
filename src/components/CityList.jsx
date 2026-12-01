@@ -1,5 +1,7 @@
+import {useState} from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
+import ConfirmDialog from './ConfirmDialog';
 
 export default function CityList({
   title,
@@ -7,10 +9,24 @@ export default function CityList({
   cities,
   onSelect,
   onRemove,
+  onClear
 }) {
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
   return (
     <section className='flex flex-col items-center justify-center'>
-      <h2 className='uppercase'>{title}</h2>
+      <div className='flex items-center gap-3'>
+        <h2 className='uppercase'>{title}</h2>
+        {onClear && cities.length > 0 && (
+          <button
+            type='button'
+            onClick={() => setConfirmOpen(true)}
+            className='text-sm underline text-gray-500 hover:text-red-500'
+          >
+            Clear all
+          </button>
+        )}
+      </div>
       {cities.length === 0 ? (
         <p className='mt-4'>{emptyText}</p>
       ) : (
@@ -38,6 +54,20 @@ export default function CityList({
             </li>
           ))}
         </ul>
+      )}
+
+      {onClear && (
+        <ConfirmDialog
+          open={confirmOpen}
+          title={`Clear ${title.toLowerCase()}?`}
+          message='This removes every city from the list and cannot be undone.'
+          confirmText='Clear all'
+          onConfirm={() => {
+            onClear();
+            setConfirmOpen(false);
+          }}
+          onClose={() => setConfirmOpen(false)}
+        />
       )}
     </section>
   );

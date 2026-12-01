@@ -161,6 +161,7 @@ function App() {
             cities={recent}
             onSelect={selectCity}
             onRemove={handleRemoveRecent}
+						onClear={() => setRecent([])}
           />
         </div>
       }
