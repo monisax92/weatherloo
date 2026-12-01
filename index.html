@@ -2,10 +2,24 @@
 <html lang="en">
 
 <head>
+  <script>
+    // apply the saved theme before the first paint, so dark mode doesn't flash
+    try {
+      if (JSON.parse(localStorage.getItem('themeMode')) === false) {
+        document.documentElement.classList.add('dark');
+      }
+    } catch { }
+  </script>
+  <meta name="description" content="Weatherloo: a weather app with a 14-day forecast, favorite cities and a map." />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌦️</text></svg>" />
   <meta charset="UTF-8" />
-  <!-- <link rel="icon" type="image/svg+xml" href="/vite.svg" /> -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vite + React</title>
+  <title>Weatherloo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Delius&display=swap"
+    rel="stylesheet" />
 </head>
 
 <body>

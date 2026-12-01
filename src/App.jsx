@@ -1,10 +1,171 @@
+import { useEffect, useState, useCallback, useRef } from 'react';
+import { fetchWeather } from './api';
+import { toSavedCity } from './helpers';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import { useWeatherTab } from './hooks/useWeatherTab';
+import SearchBox from './components/SearchBox';
+import WeatherDetails from './components/WeatherDetails';
+import LoadingSpinner from './components/LoadingSpinner';
+import ErrorBox from './components/ErrorBox';
+import ToggleSwitch from './components/ToggleSwitch';
+import CityList from './components/CityList';
+import AppLayout from './components/AppLayout';
+
+const MAX_RECENT = 5;
+
 function App() {
-	return (
-		<div className='text-3xl font-bold text-blue-600 p-6'>
-			<p className='bg-pink-200 text-gray-800'>I'm paragraph</p>
-			<p className='p-4 bg-blue-500'>I'm another paragraph</p>
-		</div>
-	);
+  const [weatherInfo, setWeatherInfo] = useState(null);
+  const [isMetric, setIsMetric] = useLocalStorage('metricSystem', true); // C/kmh vs F/mph
+  const [isLight, setIsLight] = useLocalStorage('themeMode', true); // Light vs Dark
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [favorites, setFavorites] = useLocalStorage('favorites', []);
+  const [recent, setRecent] = useLocalStorage('recent', []);
+
+  const requestRef = useRef(null);
+
+  useWeatherTab(weatherInfo, isMetric);
+
+  const onSearch = useCallback(
+    async (city) => {
+      requestRef.current?.abort();
+      const controller = new AbortController();
+      requestRef.current = controller;
+
+      setIsLoading(true);
+      setError(null);
+
+      try {
+        const data = await fetchWeather(city, controller.signal);
+        const currentCity = toSavedCity(data.location);
+
+        setRecent((prev) =>
+          [currentCity, ...prev.filter((c) => c.id !== currentCity.id)].slice(
+            0,
+            MAX_RECENT,
+          ),
+        );
+        setWeatherInfo(data);
+      } catch (err) {
+        if (err.name === 'AbortError') return;
+        setError(err.message);
+      } finally {
+        if (!controller.signal.aborted) setIsLoading(false);
+      }
+    },
+    [setRecent],
+  );
+
+  useEffect(() => {
+    if (!('geolocation' in navigator)) return;
+
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        if (requestRef.current) return; // user already searched, don't override
+        onSearch(`${coords.latitude},${coords.longitude}`);
+      },
+      (err) => console.warn('Geolocation error:', err),
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 10 * 60 * 1000 },
+    );
+  }, [onSearch]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', !isLight);
+  }, [isLight]);
+
+  const handleRemoveFavorite = (id) => {
+    setFavorites((prev) => prev.filter((city) => city.id !== id));
+  };
+
+  const toggleFavorite = (city) => {
+    setFavorites((prev) =>
+      prev.some((c) => c.id === city.id)
+        ? prev.filter((c) => c.id !== city.id)
+        : [...prev, city],
+    );
+  };
+
+  // remove recent by id
+  const handleRemoveRecent = (id) => {
+    setRecent((prev) => prev.filter((city) => city.id !== id));
+  };
+
+  const selectCity = (city) => onSearch(`${city.lat},${city.lon}`);
+
+  return (
+    <AppLayout
+      main={
+        <div>
+          <h1 className='main-title bg-blue-500/80 dark:bg-blue-900/80 rounded-2xl text-3xl sm:text-4xl md:text-5xl mb-6 p-4 text-center text-gray-900 font-bold tracking-wide shadow-lg  dark:text-gray-300'>
+            Weatherloo
+          </h1>
+          <SearchBox onSearch={onSearch} setError={setError} />
+          {isLoading && (
+            <div className='flex mt-10 items-center justify-center'>
+              <LoadingSpinner />
+            </div>
+          )}
+          {error && <ErrorBox message={error} />}
+          {!weatherInfo && !isLoading && !error && (
+            <p className='mt-10 text-center text-lg'>
+              Search for a city to see the weather, or allow location access to
+              see it for where you are.
+            </p>
+          )}
+          {weatherInfo && (
+            <WeatherDetails
+              weatherInfo={weatherInfo}
+              isMetric={isMetric}
+              isLight={isLight}
+              onSearch={onSearch}
+              favorites={favorites}
+              onToggleFavorite={toggleFavorite}
+            />
+          )}
+        </div>
+      }
+
+      aside={
+        <div>
+          {/* Toggles */}
+          <div className='flex flex-col mb-4 md:self-end'>
+            {/* Units Toggle */}
+            <ToggleSwitch
+              optionLeft='°C · km/h'
+              optionRight='°F · mph'
+              value={isMetric}
+              onToggle={setIsMetric}
+            />
+
+            {/* Theme Toggle */}
+            <ToggleSwitch
+              optionLeft='Light'
+              optionRight='Dark'
+              value={isLight}
+              onToggle={setIsLight}
+            />
+          </div>
+					{/* Favorites panel */}
+          <CityList
+            title='Favorite cities'
+            emptyText='No favorites yet'
+            cities={favorites}
+            onSelect={selectCity}
+            onRemove={handleRemoveFavorite}
+          />
+          <hr className='w-full my-4 border-gray-400 dark:border-blue-300' />
+					{/* Recents panel */}
+          <CityList
+            title='Recent searches'
+            emptyText='No recently searched cities yet'
+            cities={recent}
+            onSelect={selectCity}
+            onRemove={handleRemoveRecent}
+          />
+        </div>
+      }
+    />
+  );
 }
 
 export default App;
