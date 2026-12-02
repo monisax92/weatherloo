@@ -18,7 +18,7 @@ export default function ForecastWeek({ forecastInfo, extraDays, isMetric }) {
   ].slice(1); // skip today
 
   return (
-    <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-7 gap-4 w-full'>
+    <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-4 w-full'>
       {days.map((day) => (
         <DayWeatherCard key={day.date} day={day} isMetric={isMetric} />
       ))}

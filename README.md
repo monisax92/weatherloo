@@ -1,6 +1,6 @@
 # Weatherloo
 
-A weather app with a 14-day forecast, location search with autocomplete, and a map. Built with React.
+A weather app with a 12-day forecast, location search with autocomplete, and a map. Built with React.
 
 ## Features
 

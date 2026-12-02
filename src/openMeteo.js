@@ -1,5 +1,5 @@
 const BASE_URL = 'https://api.open-meteo.com/v1/forecast';
-const FORECAST_DAYS = 14;
+const FORECAST_DAYS = 13;
 
 // WMO weather code -> [description, WeatherAPI icon number]
 const WMO = {
