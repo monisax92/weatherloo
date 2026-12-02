@@ -21,6 +21,7 @@ export default function DayWeatherCard({ day, isMetric }) {
         <p>
           {format(day.maxC)} / {format(day.minC)}
         </p>
+        <p>{day.text}</p>
       </div>
     </DisplayCard>
   );

@@ -92,6 +92,15 @@ function App() {
 
   const selectCity = (city) => onSearch(`${city.lat},${city.lon}`);
 
+  const reorderFavorites = (from, to) => {
+    setFavorites((prev) => {
+      const next = [...prev];
+      const [moved] = next.splice(from, 1);
+      next.splice(to, 0, moved);
+      return next;
+    });
+  };
+
   return (
     <AppLayout
       main={
@@ -124,11 +133,21 @@ function App() {
           )}
           <p className='mt-8 text-center text-sm'>
             Weather data by{' '}
-            <a href='https://www.weatherapi.com/' className='underline' target='_blank' rel='noreferrer'>
+            <a
+              href='https://www.weatherapi.com/'
+              className='underline'
+              target='_blank'
+              rel='noreferrer'
+            >
               WeatherAPI.com
             </a>
             , extended forecast by{' '}
-            <a href='https://open-meteo.com/' className='underline' target='_blank' rel='noreferrer'>
+            <a
+              href='https://open-meteo.com/'
+              className='underline'
+              target='_blank'
+              rel='noreferrer'
+            >
               Open-Meteo.com
             </a>
           </p>
@@ -162,6 +181,7 @@ function App() {
             cities={favorites}
             onSelect={selectCity}
             onRemove={handleRemoveFavorite}
+            onReorder={reorderFavorites}
           />
           <hr className='w-full my-4 border-gray-400 dark:border-blue-300' />
           {/* Recents panel */}
@@ -171,7 +191,7 @@ function App() {
             cities={recent}
             onSelect={selectCity}
             onRemove={handleRemoveRecent}
-						onClear={() => setRecent([])}
+            onClear={() => setRecent([])}
           />
         </div>
       }

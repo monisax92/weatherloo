@@ -29,7 +29,11 @@ export default function WeatherDetails({
       <ConditionCard current={current} isMetric={isMetric} />
       <BasicWeatherInfo current={current} isMetric={isMetric} />
       <AstroCard astro={days[0].astro} />
-      <ForecastWeek forecastInfo={days} extraDays={extraDays} isMetric={isMetric} />
+      <ForecastWeek
+        forecastInfo={days}
+        extraDays={extraDays}
+        isMetric={isMetric}
+      />
       <MapView
         lat={location.lat}
         lon={location.lon}

@@ -64,10 +64,10 @@ export default function AppLayout({ main, aside }) {
         {/* one aside: a slide-over drawer on mobile, a sidebar from lg up */}
         <aside
           className={`fixed inset-y-0 right-0 z-50 w-3/4 overflow-y-auto shadow-lg
-            bg-blue-100 dark:bg-gray-800 custom-bg
-            transition-[transform,visibility] duration-300 ease-in-out
-            ${showAside ? 'visible translate-x-0' : 'invisible translate-x-full'}
-            lg:visible lg:static lg:z-auto lg:w-1/4 lg:translate-x-0 lg:rounded-lg lg:shadow-none`}
+          bg-blue-100 dark:bg-gray-800 custom-bg
+          transition-[transform,visibility] duration-300 ease-in-out
+          ${showAside ? 'visible transform-none' : 'invisible translate-x-full'}
+          lg:visible lg:static lg:z-auto lg:w-1/4 lg:transform-none lg:rounded-lg lg:shadow-none`}
         >
           <div className='flex justify-between items-center p-4 border-b border-gray-300 dark:border-gray-700 lg:hidden'>
             <h2 className='text-lg font-semibold'>Settings</h2>
