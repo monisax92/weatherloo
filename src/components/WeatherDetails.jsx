@@ -4,6 +4,7 @@ import LocationCard from './cards/LocationCard';
 import BasicWeatherInfo from './cards/BasicWeatherInfo';
 import ConditionCard from './cards/ConditionCard';
 import MapView from './MapView';
+import useExtendedForecast from '../hooks/useExtendedForecast';
 
 export default function WeatherDetails({
   weatherInfo,
@@ -15,6 +16,7 @@ export default function WeatherDetails({
 }) {
   const { location, current, forecast } = weatherInfo;
   const days = forecast.forecastday;
+  const extraDays = useExtendedForecast(location.lat, location.lon);
 
   return (
     <div className='m-3 mt-12 flex flex-wrap gap-4'>
@@ -27,7 +29,7 @@ export default function WeatherDetails({
       <ConditionCard current={current} isMetric={isMetric} />
       <BasicWeatherInfo current={current} isMetric={isMetric} />
       <AstroCard astro={days[0].astro} />
-      <ForecastWeek forecastInfo={days} isMetric={isMetric} />
+      <ForecastWeek forecastInfo={days} extraDays={extraDays} isMetric={isMetric} />
       <MapView
         lat={location.lat}
         lon={location.lon}

@@ -1,11 +1,12 @@
 import DisplayCard from '../DisplayCard';
-import { valueInProperUnit } from '../../helpers';
-import { unitConfigs } from '../../unitConfig';
 
-export default function DayWeatherCard({ forecastDay, isMetric }) {
-  const { date, day } = forecastDay;
-  const temp = valueInProperUnit(day, isMetric)('avgtemp', unitConfigs.temp);
-  const label = new Date(date).toLocaleDateString('en-GB', {
+const toFahrenheit = (c) => (c * 9) / 5 + 32;
+
+export default function DayWeatherCard({ day, isMetric }) {
+  const format = (c) =>
+    isMetric ? `${Math.round(c)}°C` : `${Math.round(toFahrenheit(c))}°F`;
+
+  const label = new Date(day.date).toLocaleDateString('en-GB', {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
@@ -14,15 +15,12 @@ export default function DayWeatherCard({ forecastDay, isMetric }) {
 
   return (
     <DisplayCard>
-      <div className='flex flex-col items-center'>
-        <p className='font-medium'>{label}</p>
-        <div className='flex items-center'>
-          <img src={day.condition.icon} alt={day.condition.text} />
-          <span>
-            {temp.value}
-            {temp.unit}
-          </span>
-        </div>
+      <div className='flex flex-col items-center mx-auto'>
+        <p className='font-bold'>{label}</p>
+        <img src={day.icon} alt={day.text} />
+        <p>
+          {format(day.maxC)} / {format(day.minC)}
+        </p>
       </div>
     </DisplayCard>
   );

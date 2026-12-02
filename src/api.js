@@ -15,6 +15,6 @@ async function request(endpoint, params, signal) {
 }
 
 export const fetchWeather = (q, signal) =>
-  request('forecast', { q, days: 14, alerts: 'yes', aqi: 'yes' }, signal);
+  request('forecast', { q, days: 3, alerts: 'yes', aqi: 'yes' }, signal);
 
 export const searchLocations = (q, signal) => request('search', { q }, signal);

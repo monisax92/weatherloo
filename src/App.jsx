@@ -122,6 +122,16 @@ function App() {
               onToggleFavorite={toggleFavorite}
             />
           )}
+          <p className='mt-8 text-center text-sm'>
+            Weather data by{' '}
+            <a href='https://www.weatherapi.com/' className='underline' target='_blank' rel='noreferrer'>
+              WeatherAPI.com
+            </a>
+            , extended forecast by{' '}
+            <a href='https://open-meteo.com/' className='underline' target='_blank' rel='noreferrer'>
+              Open-Meteo.com
+            </a>
+          </p>
         </div>
       }
 
