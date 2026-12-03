@@ -33,7 +33,7 @@ export default function LocationCard({
           <button
             type='button'
             aria-label='Refresh weather'
-            onClick={() => onSearch(`${location.lat},${location.lon}`)}
+            onClick={() => onSearch(location)}
           >
             <FontAwesomeIcon
               icon={faArrowsRotate}

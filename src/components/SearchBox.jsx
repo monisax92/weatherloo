@@ -53,7 +53,7 @@ export default function SearchBox({ onSearch, setError }) {
   };
 
   const selectLocation = (place) => {
-    onSearch(`${place.lat},${place.lon}`);
+    onSearch(place);
     setSearchTerm('');
     setSuggestions([]);
   };
