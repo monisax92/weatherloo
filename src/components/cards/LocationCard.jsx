@@ -27,6 +27,7 @@ export default function LocationCard({
           <h2 className='text-2xl md:text-4xl'>
             {location.name} ({location.country})
           </h2>
+          {location.region && <p className='text-sm'>{location.region}</p>}
           <p>{location.localtime}</p>
         </div>
         <div className='flex gap-4'>

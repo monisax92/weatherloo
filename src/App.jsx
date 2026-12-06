@@ -37,7 +37,7 @@ function App() {
 
       try {
         const data = await fetchWeather(city, controller.signal);
-        const location = typeof city === 'string' ? data.location : {...data.location, name: city.name, country: city.country, lat: city.lat, lon: city.lon};
+        const location = typeof city === 'string' ? data.location : {...data.location, name: city.name, region: city.region ?? data.location.region, country: city.country, lat: city.lat, lon: city.lon};
         const currentCity = toSavedCity(location);
 
         setRecent((prev) =>
@@ -91,7 +91,7 @@ function App() {
     setRecent((prev) => prev.filter((city) => city.id !== id));
   };
 
-  const selectCity = (city) => onSearch({lat: city.lat, lon: city.lon, name: city.city, country: city.country});
+  const selectCity = (city) => onSearch({lat: city.lat, lon: city.lon, name: city.city, region: city.region, country: city.country});
 
   const reorderFavorites = (from, to) => {
     setFavorites((prev) => {

@@ -17,7 +17,10 @@ function CityRow({ city, onSelect, onRemove, hasHandle }) {
           hasHandle ? 'pl-2' : 'pl-6'
         }`}
       >
-        {city.city} ({city.country})
+        <div>
+          {city.city} ({city.country})
+        </div>
+        {city.region && <div className='text-sm font-normal'>{city.region}</div>}
       </button>
       <button
         type='button'

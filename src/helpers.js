@@ -59,9 +59,10 @@ export function getBackgroundImage(weather) {
   return backgrounds[category];
 }
 
-export const toSavedCity = ({ name, country, lat, lon }) => ({
+export const toSavedCity = ({ name, region, country, lat, lon }) => ({
   id: `${lat}-${lon}-${name}`,
   city: name,
+  region,
   country,
   lat,
   lon,
