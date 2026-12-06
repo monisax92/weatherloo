@@ -127,6 +127,7 @@ function App() {
               weatherInfo={weatherInfo}
               isMetric={isMetric}
               isLight={isLight}
+              isLoading={isLoading}
               onSearch={onSearch}
               favorites={favorites}
               onToggleFavorite={toggleFavorite}
