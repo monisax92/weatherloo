@@ -39,7 +39,7 @@ export default function AppLayout({ main, aside }) {
       onTouchEnd={handleTouchEnd}
     >
       <div className='flex flex-col lg:flex-row flex-1'>
-        <main className='relative p-4 pt-5 min-h-screen w-full lg:w-3/4'>
+        <main className='relative flex flex-col p-4 pt-5 min-h-screen w-full lg:w-3/4'>
           <button
             type='button'
             aria-label='Open settings'

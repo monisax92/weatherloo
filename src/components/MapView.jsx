@@ -63,7 +63,7 @@ export default function MapView({ isLight, isLoading, lat, lon, city, onPick, zo
 
   return (
     <div className='w-full'>
-      <div className='isolate w-full h-64 rounded-2xl overflow-hidden shadow-lg'>
+      <div className='isolate w-full h-96 rounded-2xl overflow-hidden shadow-lg'>
         <MapContainer
           center={[lat, lon]}
           zoom={zoom}
