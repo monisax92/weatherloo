@@ -115,7 +115,7 @@ export default function SearchBox({ onSearch, setError }) {
   return (
     <div
       ref={wrapperRef}
-      className='relative w-full p-1 bg-blue-200/80 dark:bg-gray-700/80 rounded-2xl shadow-lg'
+      className='relative w-full p-1 bg-blue-200/50 rounded-2xl border border-white/30 dark:bg-gray-800/60 dark:border-white/10 shadow-lg'
     >
       <form
         onSubmit={handleSearch}
