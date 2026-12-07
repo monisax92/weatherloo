@@ -15,6 +15,7 @@ import WeatherBackground from './components/WeatherBackground';
 const MAX_RECENT = 5;
 
 function App() {
+  const [searchTerm, setSearchTerm] = useState('');
   const [weatherInfo, setWeatherInfo] = useState(null);
   const [isMetric, setIsMetric] = useLocalStorage('metricSystem', true); // C/kmh vs F/mph
   const [isLight, setIsLight] = useLocalStorage('themeMode', true); // Light vs Dark
@@ -92,7 +93,13 @@ function App() {
     setRecent((prev) => prev.filter((city) => city.id !== id));
   };
 
-  const selectCity = (city) => onSearch({lat: city.lat, lon: city.lon, name: city.city, region: city.region, country: city.country});
+  // if the user picked another place (by list or map), drop whatever was half-typed in search box
+  const pickPlace = (place) => {
+    setSearchTerm('');
+    onSearch(place);
+  };
+
+  const selectCity = (city) => pickPlace({lat: city.lat, lon: city.lon, name: city.city, region: city.region, country: city.country});
 
   const reorderFavorites = (from, to) => {
     setFavorites((prev) => {
@@ -112,7 +119,7 @@ function App() {
             <h1 className='main-title bg-blue-500/80 dark:bg-blue-900/80 rounded-2xl text-3xl sm:text-4xl md:text-5xl mb-6 p-4 text-center text-gray-900 font-bold tracking-wide shadow-lg  dark:text-gray-300'>
               Weatherloo
             </h1>
-            <SearchBox onSearch={onSearch} setError={setError} />
+            <SearchBox searchTerm={searchTerm} setSearchTerm={setSearchTerm} onSearch={onSearch} setError={setError} />
             {isLoading && (
               <div className='flex mt-10 items-center justify-center'>
                 <LoadingSpinner />
@@ -134,6 +141,7 @@ function App() {
                 onSearch={onSearch}
                 favorites={favorites}
                 onToggleFavorite={toggleFavorite}
+                onPickPlace={pickPlace}
               />
             )}
             <footer className='mt-auto w-full rounded-2xl border border-white/30 bg-blue-100/50 px-4 py-3 text-center text-sm shadow-lg backdrop-blur-md dark:border-white/10 dark:bg-gray-800/50'>

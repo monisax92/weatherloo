@@ -2,8 +2,7 @@ import { useState, useRef, useEffect, useId } from 'react';
 import { MagnifyingGlassIcon as SearchIcon } from '@heroicons/react/20/solid';
 import { searchPlaces } from '../openMeteo';
 
-export default function SearchBox({ onSearch, setError }) {
-  const [searchTerm, setSearchTerm] = useState('');
+export default function SearchBox({ searchTerm, setSearchTerm, onSearch, setError }) {
   const [suggestions, setSuggestions] = useState([]);
   const [suggestionsQuery, setSuggestionsQuery] = useState(''); // the text the list was fetched for
   const [activeIndex, setActiveIndex] = useState(0); // the highlighted suggestion

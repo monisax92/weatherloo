@@ -13,6 +13,7 @@ export default function WeatherDetails({
   favorites,
   onToggleFavorite,
   onSearch,
+  onPickPlace,
   isLoading
 }) {
   const { location, current, forecast } = weatherInfo;
@@ -41,7 +42,7 @@ export default function WeatherDetails({
         city={location.name}
         isLight={isLight}
         isLoading={isLoading}
-        onPick={(lat, lon) => onSearch(`${lat},${lon}`)}
+        onPick={(lat, lon) => onPickPlace(`${lat},${lon}`)}
       />
     </div>
   );
