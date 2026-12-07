@@ -53,7 +53,7 @@ export default function CityList({
   return (
     <section className='flex flex-col items-center justify-center'>
       <div className='flex items-center gap-3'>
-        <h2 className='uppercase'>{title}</h2>
+        <h2 className='uppercase font-bold'>{title}</h2>
         {onClear && cities.length > 0 && (
           <button
             type='button'

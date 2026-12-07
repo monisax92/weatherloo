@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useId } from 'react';
 import { MagnifyingGlassIcon as SearchIcon } from '@heroicons/react/20/solid';
-import { searchLocations } from '../api';
+import { searchPlaces } from '../openMeteo';
 
 export default function SearchBox({ onSearch, setError }) {
   const [searchTerm, setSearchTerm] = useState('');
@@ -38,7 +38,7 @@ export default function SearchBox({ onSearch, setError }) {
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const results = await searchLocations(query, controller.signal);
+        const results = await searchPlaces(query, controller.signal);
         setSuggestions(results);
         setSuggestionsQuery(query);
         setActiveIndex(0);
@@ -100,7 +100,7 @@ export default function SearchBox({ onSearch, setError }) {
     }
 
     try {
-      const results = await searchLocations(query);
+      const results = await searchPlaces(query);
       if (results.length === 0) {
         setError(`No matching location found for "${query}"`);
         setSuggestions([]);
@@ -163,8 +163,8 @@ export default function SearchBox({ onSearch, setError }) {
                   : 'bg-white dark:bg-gray-700'
               }`}
             >
-              {s.name}, {s.region ? `${s.region}, ` : ''}
-              {s.country}
+              {s.name}, {s.country}
+              {s.region ? ` (${s.region})` : ''}
             </li>
           ))}
         </ul>

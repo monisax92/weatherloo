@@ -33,6 +33,7 @@ const WMO = {
   99: ['Thunderstorm with hail', 389],
 };
 
+// Extended forecast
 export async function fetchExtendedForecast(lat, lon, signal) {
   const params = new URLSearchParams({
     latitude: lat,
@@ -56,4 +57,85 @@ export async function fetchExtendedForecast(lat, lon, signal) {
       minC: daily.temperature_2m_min[i],
     };
   });
+}
+
+// Geocoder for improved suggestions
+const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
+
+export async function searchPlaces(query, signal) {
+  const params = new URLSearchParams({
+    name: query,
+    count: 15,
+    language: 'en',
+  });
+
+  const res = await fetch(`${GEOCODING_URL}?${params}`, { signal });
+  if (!res.ok) throw new Error(`Search failed (${res.status})`);
+  const data = await res.json();
+
+  const places = (data.results ?? []).map((place) => ({
+    id: place.id,
+    name: place.name,
+    country: place.country,
+    lat: place.latitude,
+    lon: place.longitude,
+    // most specific first, e.g. [taluk, district, state]; repeated parts are dropped
+    chain: [place.admin4, place.admin3, place.admin2, place.admin1].filter(
+      (part, i, parts) =>
+        part && part !== place.name && parts.indexOf(part) === i,
+    ),
+  }));
+
+  return removeDuplicates(addRegions(places))
+    .slice(0, 8)
+    .map(({ id, name, region, country, lat, lon }) => ({
+      id,
+      name,
+      region,
+      country,
+      lat,
+      lon,
+    }));
+}
+
+// show more details only to places that would otherwise look identical
+function addRegions(places) {
+  const depths = places.map(() => 2);
+  const keyOf = (place, i) =>
+    `${place.name}|${place.country}|${place.chain.slice(-depths[i]).join(', ')}`;
+
+  let changed = true;
+  while (changed) {
+    changed = false;
+    const keys = places.map(keyOf);
+    places.forEach((place, i) => {
+      const collides = keys.some((key, j) => j !== i && key === keys[i]);
+      if (collides && depths[i] < place.chain.length) {
+        depths[i] += 1;
+        changed = true;
+      }
+    });
+  }
+
+  return places.map((place, i) => ({
+    ...place,
+    region: place.chain.slice(-depths[i]).reverse().join(', ') || undefined,
+  }));
+}
+
+// the same place can be listed twice with slightly different coordinates
+function removeDuplicates(places) {
+  const kept = [];
+  for (const place of places) {
+    const isDuplicate = kept.some(
+      (other) =>
+        other.name === place.name &&
+        other.region === place.region &&
+        other.country === place.country &&
+        Math.abs(other.lat - place.lat) < 0.1 &&
+        Math.abs(other.lon - place.lon) < 0.1,
+    );
+    if (!isDuplicate) kept.push(place);
+  }
+  return kept;
 }

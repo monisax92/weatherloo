@@ -143,7 +143,7 @@ function App() {
             >
               WeatherAPI.com
             </a>
-            , extended forecast by{' '}
+            , extended forecast and place search by{' '}
             <a
               href='https://open-meteo.com/'
               className='underline'

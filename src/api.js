@@ -18,5 +18,3 @@ export const fetchWeather = (target, signal) => {
   const q = typeof target === 'string' ? target : `${target.lat},${target.lon}`;
   return request('forecast', { q, days: 3, alerts: 'yes', aqi: 'yes' }, signal);
 };
-
-export const searchLocations = (q, signal) => request('search', { q }, signal);

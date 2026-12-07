@@ -43,4 +43,4 @@ React 19, Vite, Tailwind CSS, Leaflet (react-leaflet), WeatherAPI.com, Open-Mete
 
 ## Credits
 
-Weather data by [WeatherAPI.com](https://www.weatherapi.com/). Extended forecast by [Open-Meteo.com](https://open-meteo.com/). Map tiles by [CARTO](https://carto.com/), map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+Weather data by [WeatherAPI.com](https://www.weatherapi.com/). Extended forecast and place search by [Open-Meteo.com](https://open-meteo.com/). Map tiles by [CARTO](https://carto.com/), map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
